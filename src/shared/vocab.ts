@@ -2,6 +2,7 @@ export interface VocabEntry {
   word: string;
   translation: string;
   korean?: string; // legacy field
+  example?: string;
   sourceUrl: string;
   savedAt: string;
 }
@@ -22,10 +23,10 @@ export function exportCsv(vocab: VocabEntry[]) {
   const escape = (s: string) => s.replace(/"/g, '""');
 
   const csv = [
-    "word,translation,source_url,saved_at",
+    "word,translation,example,source_url,saved_at",
     ...vocab.map(
       (v) =>
-        `"${escape(v.word)}","${escape(getTranslation(v))}","${escape(v.sourceUrl)}","${v.savedAt}"`
+        `"${escape(v.word)}","${escape(getTranslation(v))}","${escape(v.example ?? "")}","${escape(v.sourceUrl)}","${v.savedAt}"`
     ),
   ].join("\n");
 

@@ -29,14 +29,22 @@ async function getDetector(): Promise<LanguageDetectorInstance | null> {
     const avail = await LanguageDetector.availability();
     if (avail === "unavailable") return null;
 
-    const langs = new Set(["en", "ko", "ja", "zh", TARGET_LANG]);
-    detector = await LanguageDetector.create({
-      expectedInputLanguages: [...langs],
-    });
+    detector = await LanguageDetector.create();
     return detector;
   } catch {
     return null;
   }
+}
+
+function getSurroundingText(range: Range): string | null {
+  const container = range.startContainer;
+  const parent = container.nodeType === Node.TEXT_NODE
+    ? container.parentElement
+    : container as HTMLElement;
+  if (!parent) return null;
+
+  const text = (parent.innerText ?? parent.textContent ?? "").trim();
+  return text.length > 5 ? text.slice(0, 500) : null;
 }
 
 async function getTranslator(
@@ -143,11 +151,44 @@ function renderResult(
   }
 }
 
+// ── Sentence extraction ────────────────────────────────────────────
+function extractSentence(range: Range, word: string): string | undefined {
+  const container = range.startContainer;
+  const parent = container.nodeType === Node.TEXT_NODE
+    ? container.parentElement
+    : container as HTMLElement;
+  if (!parent) return undefined;
+
+  const text = parent.innerText ?? parent.textContent ?? "";
+  if (!text.trim()) return undefined;
+
+  // Split into sentences by common delimiters
+  const sentences = text.split(/(?<=[.!?;])\s+|\n+/);
+
+  const wordLower = word.toLowerCase();
+  const match = sentences.find((s) => s.toLowerCase().includes(wordLower));
+  if (!match) return undefined;
+
+  const trimmed = match.trim();
+  // Skip if the sentence is just the word itself or too short to be useful
+  if (trimmed.toLowerCase() === wordLower || trimmed.length <= word.length + 3) {
+    return undefined;
+  }
+  return trimmed;
+}
+
 // ── Vocabulary storage ─────────────────────────────────────────────
+let currentRange: Range | null = null;
+
 async function saveWord(word: string, translation: string) {
+  if (savedWords.has(word.toLowerCase())) return;
+
+  const example = currentRange ? extractSentence(currentRange, word) : undefined;
+
   const entry: VocabEntry = {
     word,
     translation,
+    example,
     sourceUrl: location.href,
     savedAt: new Date().toISOString(),
   };
@@ -176,6 +217,7 @@ async function handleSelection() {
   if (!text || text.split(/\s+/).length > 4) return;
 
   const range = selection.getRangeAt(0);
+  currentRange = range;
   const rect = range.getBoundingClientRect();
 
   const spaceBelow = window.innerHeight - rect.bottom;
@@ -192,7 +234,8 @@ async function handleSelection() {
     let detectedLabel: string | null = null;
 
     if (det) {
-      const results = await det.detect(text);
+      const detectInput = getSurroundingText(range) ?? text;
+      const results = await det.detect(detectInput);
       if (results.length > 0 && results[0].detectedLanguage !== "und") {
         sourceLang = results[0].detectedLanguage;
         detectedLabel = `${sourceLang} (${Math.round(results[0].confidence * 100)}%)`;

@@ -135,6 +135,14 @@ body {
   margin-top: 2px;
 }
 
+.voc-item-example {
+  color: #718096;
+  font-size: 12px;
+  font-style: italic;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
 .voc-item-meta {
   display: flex;
   gap: 12px;
@@ -233,6 +241,7 @@ body {
   .voc-item:hover { background: #222d3a; }
   .voc-item-word { color: #f7fafc; }
   .voc-item-translation { color: #a0aec0; }
+  .voc-item-example { color: #718096; }
   .voc-item-meta { color: #718096; }
   .voc-item-meta a { color: #718096; }
   .voc-item-meta a:hover { color: #a0aec0; }

@@ -38,6 +38,7 @@ function renderList(vocab: VocabEntry[]) {
           <div class="voc-item-body">
             <div class="voc-item-word">${escapeHtml(v.word)}</div>
             <div class="voc-item-translation">${escapeHtml(getTranslation(v))}</div>
+            ${v.example ? `<div class="voc-item-example">${escapeHtml(v.example)}</div>` : ""}
             <div class="voc-item-meta">
               <span>${new Date(v.savedAt).toLocaleDateString()}</span>
               ${hostname ? `<a href="${escapeHtml(v.sourceUrl)}" target="_blank">${escapeHtml(hostname)}</a>` : ""}
@@ -72,7 +73,8 @@ function applyFilter() {
   const filtered = allVocab.filter(
     (v) =>
       v.word.toLowerCase().includes(query) ||
-      getTranslation(v).toLowerCase().includes(query)
+      getTranslation(v).toLowerCase().includes(query) ||
+      (v.example?.toLowerCase().includes(query) ?? false)
   );
   renderList(filtered);
 }
