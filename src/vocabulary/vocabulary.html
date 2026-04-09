@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inline Dictionary — Vocabulary</title>
+  <link rel="stylesheet" href="vocabulary.css" />
+</head>
+<body>
+  <div class="voc-container">
+    <header class="voc-header">
+      <div class="voc-header-left">
+        <img src="icons/icon48.png" alt="" class="voc-logo" />
+        <div>
+          <h1 class="voc-title">Vocabulary</h1>
+          <p class="voc-subtitle" id="voc-stats">0 words</p>
+        </div>
+      </div>
+      <div class="voc-header-actions">
+        <input type="text" class="voc-search" id="voc-search" placeholder="Search words..." />
+        <button class="voc-btn" id="voc-export">Export CSV</button>
+        <button class="voc-btn voc-btn-danger" id="voc-clear">Clear All</button>
+      </div>
+    </header>
+
+    <div class="voc-list" id="voc-list"></div>
+    <div class="voc-empty" id="voc-empty" style="display:none">
+      <p class="voc-empty-title">No words saved yet</p>
+      <p class="voc-empty-hint">Select any word on a webpage to look it up and save it here.</p>
+    </div>
+  </div>
+  <script src="vocabulary.js"></script>
+</body>
+</html>

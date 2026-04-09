@@ -1,0 +1,248 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: #1a202c;
+  background: #f7fafc;
+  min-height: 100vh;
+}
+
+.voc-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* ── Header ─────────────────────── */
+.voc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.voc-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.voc-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.voc-title {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.voc-subtitle {
+  font-size: 13px;
+  color: #a0aec0;
+  font-weight: 500;
+}
+
+.voc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.voc-search {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 13px;
+  width: 200px;
+  outline: none;
+  transition: border-color 0.15s;
+  font-family: inherit;
+}
+.voc-search:focus {
+  border-color: #1a202c;
+}
+
+.voc-btn {
+  padding: 8px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.voc-btn:hover {
+  background: #edf2f7;
+  border-color: #cbd5e0;
+}
+.voc-btn-danger:hover {
+  color: #e53e3e;
+  background: #fff5f5;
+  border-color: #feb2b2;
+}
+
+/* ── Word list ──────────────────── */
+.voc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: #e2e8f0;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.voc-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: #ffffff;
+  transition: background 0.1s;
+}
+.voc-item:hover {
+  background: #f7fafc;
+}
+
+.voc-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.voc-item-word {
+  font-weight: 700;
+  font-size: 15px;
+  color: #1a202c;
+}
+
+.voc-item-translation {
+  color: #4a5568;
+  font-size: 14px;
+  margin-top: 2px;
+}
+
+.voc-item-meta {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #a0aec0;
+}
+
+.voc-item-meta a {
+  color: #a0aec0;
+  text-decoration: none;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.voc-item-meta a:hover {
+  color: #4a5568;
+}
+
+.voc-item-delete {
+  all: unset;
+  cursor: pointer;
+  color: #cbd5e0;
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+.voc-item-delete:hover {
+  color: #e53e3e;
+  background: #fff5f5;
+}
+.voc-item-delete:focus-visible {
+  outline: 2px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+/* ── Empty state ────────────────── */
+.voc-empty {
+  text-align: center;
+  padding: 64px 24px;
+}
+
+.voc-empty-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #4a5568;
+  margin-bottom: 8px;
+}
+
+.voc-empty-hint {
+  font-size: 14px;
+  color: #a0aec0;
+}
+
+/* ── Dark mode ──────────────────── */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #0f1419;
+    color: #e2e8f0;
+  }
+
+  .voc-subtitle { color: #718096; }
+  .voc-title { color: #f7fafc; }
+
+  .voc-search {
+    background: #1a202c;
+    border-color: #4a5568;
+    color: #e2e8f0;
+  }
+  .voc-search:focus { border-color: #a0aec0; }
+
+  .voc-btn {
+    background: #1a202c;
+    border-color: #4a5568;
+    color: #a0aec0;
+  }
+  .voc-btn:hover {
+    background: #2d3748;
+    border-color: #718096;
+  }
+  .voc-btn-danger:hover {
+    color: #fc8181;
+    background: #2d2030;
+    border-color: #fc8181;
+  }
+
+  .voc-list {
+    background: #2d3748;
+    border-color: #2d3748;
+  }
+
+  .voc-item { background: #1a202c; }
+  .voc-item:hover { background: #222d3a; }
+  .voc-item-word { color: #f7fafc; }
+  .voc-item-translation { color: #a0aec0; }
+  .voc-item-meta { color: #718096; }
+  .voc-item-meta a { color: #718096; }
+  .voc-item-meta a:hover { color: #a0aec0; }
+
+  .voc-item-delete { color: #4a5568; }
+  .voc-item-delete:hover {
+    color: #fc8181;
+    background: #2d2030;
+  }
+
+  .voc-empty-title { color: #a0aec0; }
+  .voc-empty-hint { color: #718096; }
+}
